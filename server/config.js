@@ -11,11 +11,11 @@ module.exports = {
     host: process.env.DB_HOST || 'localhost',
     port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
+    password: process.env.DB_PASSWORD || '1234',
     // 테스트 실행 시에는 실제 데이터와 분리된 테스트용 DB를 사용
     database: isTest
-      ? process.env.DB_NAME_TEST || `${process.env.DB_NAME || 'scentique'}_test`
-      : process.env.DB_NAME || 'scentique',
+      ? process.env.DB_NAME_TEST || `${process.env.DB_NAME || 'sample'}_test`
+      : process.env.DB_NAME || 'sample',
   },
   jwt: {
     secret: process.env.JWT_SECRET || 'scentique-dev-secret',

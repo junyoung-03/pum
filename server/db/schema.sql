@@ -1,6 +1,9 @@
 -- SCENTIQUE 데이터베이스 스키마
 -- 실행: npm run db:init  (db/init.js가 이 파일과 seed.sql을 순서대로 실행)
--- 다시 실행하면 모든 테이블을 지우고 새로 만듭니다.
+-- MySQL Workbench에서 직접 실행할 경우에도 sample 데이터베이스를 생성·선택합니다.
+
+CREATE DATABASE IF NOT EXISTS sample CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE sample;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS revoked_tokens;
