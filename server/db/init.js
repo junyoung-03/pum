@@ -25,7 +25,10 @@ async function initDb({ silent = false } = {}) {
     );
     await conn.query(`USE \`${db.database}\``);
 
-    const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
+    const schema = fs
+      .readFileSync(path.join(__dirname, 'schema.sql'), 'utf8')
+      .replace(/^\s*CREATE DATABASE[\s\S]*?;\s*/im, '')
+      .replace(/^\s*USE\s+sample;\s*/im, '');
     const seed = fs.readFileSync(path.join(__dirname, 'seed.sql'), 'utf8');
     await conn.query(schema);
     await conn.query(seed);
