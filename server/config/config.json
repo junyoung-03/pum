@@ -2,7 +2,7 @@
   "development": {
     "username": "root",
     "password": "1234",
-    "database": "scentique",
+    "database": "sample",
     "host": "127.0.0.1",
     "dialect": "mysql",
     "logging": false
@@ -10,7 +10,7 @@
   "test": {
     "username": "root",
     "password": "1234",
-    "database": "scentique_test",
+    "database": "sample_test",
     "host": "127.0.0.1",
     "dialect": "mysql",
     "logging": false
@@ -18,7 +18,7 @@
   "production": {
     "username": "root",
     "password": "1234",
-    "database": "scentique",
+    "database": "sample",
     "host": "127.0.0.1",
     "dialect": "mysql",
     "logging": false
