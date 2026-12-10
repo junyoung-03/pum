@@ -2,7 +2,7 @@
 // GET    /                 판매글 목록 (브랜드·계열·가격·상태 필터, 정렬, 페이지)
 // GET    /my               내 판매글 목록 (로그인)
 // GET    /:id              판매글 상세
-// POST   /               ★ 판매글 등록 (로그인)
+// POST   /                 판매글 등록 (로그인)
 // PUT    /:id              판매글 수정 (본인만)
 // PATCH  /:id/status       거래 상태 변경 (본인만: 판매중 / 예약중 / 판매완료)
 // DELETE /:id              판매글 삭제 (본인만)
@@ -25,7 +25,7 @@ const {
 const router = express.Router();
 
 /**
- * [핵심 API 1] 중고 판매글 목록 조회 (다중 필터링, 정렬 및 페이징)
+ * [기능 API] 중고 판매글 목록 조회 (다중 필터링, 정렬 및 페이징)
  * - Method / Path: GET /api/market
  */
 router.get(
@@ -64,7 +64,7 @@ router.get(
 );
 
 /**
- * [핵심 API 2] 중고 판매글 등록
+ * [기능 API] 중고 판매글 등록
  * - Method / Path: POST /api/market
  */
 router.post(
@@ -92,7 +92,7 @@ router.put(
 );
 
 /**
- * [핵심 API 3] 거래 상태 수동 변경 (판매중 / 예약중 / 판매완료)
+ * [기능 API] 거래 상태 수동 변경 (판매중 / 예약중 / 판매완료)
  * - Method / Path: PATCH /api/market/:id/status
  */
 router.patch(

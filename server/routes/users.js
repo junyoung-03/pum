@@ -8,62 +8,45 @@
 const express = require('express');
 const { User } = require('../models');
 const { auth, signToken, revokeToken } = require('../middlewares/auth');
-const { HttpError, asyncHandler, ok, requireText } = require('../utils/http');
+const { asyncHandler, ok } = require('../utils/http');
+
+const { validateSignup, validateLogin, validateProfileUpdate } = require('../validators/users');
 
 const router = express.Router();
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function checkPassword(password) {
-  if (typeof password !== 'string' || password.length < 6 || password.length > 50) {
-    throw new HttpError(400, '비밀번호는 6~50자로 입력해 주세요.');
-  }
-}
-
-function checkNickname(nickname) {
-  const value = requireText(nickname, '닉네임', 20);
-  if (value.length < 2) throw new HttpError(400, '닉네임은 2~20자로 입력해 주세요.');
-  return value;
-}
-
 /**
- * [핵심 API 1] 회원가입
+ * [회원 API] 회원가입
  * - Method / Path: POST /api/users/signup
  * - Request Body: { email, password, nickname }
  * - 핵심 로직 & 보안: 이메일 정규식 검증, 이메일/닉네임 중복 체크(409), 비밀번호 단방향 암호화(bcrypt.hash)
  */
 router.post(
   '/signup',
+  validateSignup,
   asyncHandler(async (req, res) => {
-    const { email, password, nickname } = req.body;
-    if (typeof email !== 'string' || !EMAIL_RE.test(email)) throw new HttpError(400, '올바른 이메일을 입력해 주세요.');
-    checkPassword(password);
-    const nick = checkNickname(nickname);
-
-    const user = await User.register({ email, password, nickname: nick });
+    const user = await User.register(req.validated);
     ok(res, user, 201);
   })
 );
 
 /**
- * [핵심 API 2] 로그인 (JWT 토큰 발급)
+ * [회원 API] 로그인 (JWT 토큰 발급)
  * - Method / Path: POST /api/users/login
  * - Request Body: { email, password }
  * - 핵심 로직 & 보안: bcrypt.compare로 비밀번호 일치 검증 후 고유 ID(jti)가 포함된 JWT 토큰 발급
  */
 router.post(
   '/login',
+  validateLogin,
   asyncHandler(async (req, res) => {
-    const { email, password } = req.body;
-    if (!email || !password) throw new HttpError(400, '이메일과 비밀번호를 입력해 주세요.');
-
+    const { email, password } = req.validated;
     const user = await User.authenticate(email, password);
     ok(res, { token: signToken(user), user });
   })
 );
 
 /**
- * [핵심 API 3] 로그아웃 (JWT 토큰 DB 영속 폐기)
+ * [회원 API] 로그아웃 (JWT 토큰 DB 영속 폐기)
  * - Method / Path: POST /api/users/logout
  * - 핵심 로직 & 보안: 토큰의 jti를 revoked_tokens DB 테이블에 영속 저장하여 서버가 재부팅되어도 토큰 재사용을 영구 차단
  */
@@ -92,7 +75,7 @@ router.get(
 );
 
 /**
- * [핵심 API 4] 내 정보 및 비밀번호 수정 (보안 강화)
+ * [회원 API] 내 정보 및 비밀번호 수정 (보안 강화)
  * - Method / Path: PUT /api/users/me
  * - Request Body: { nickname?, password?, currentPassword? }
  * - 핵심 로직 & 보안: 비밀번호 변경 시 반드시 currentPassword를 받아 기존 비밀번호와 일치하는지 bcrypt 검증 후 새 비밀번호 반영
@@ -100,20 +83,9 @@ router.get(
 router.put(
   '/me',
   auth,
+  validateProfileUpdate,
   asyncHandler(async (req, res) => {
-    const { nickname, password, currentPassword } = req.body;
-    if (nickname === undefined && password === undefined) {
-      throw new HttpError(400, '수정할 닉네임 또는 비밀번호를 입력해 주세요.');
-    }
-
-    const changes = {};
-    if (nickname !== undefined) changes.nickname = checkNickname(nickname);
-    if (password !== undefined) {
-      if (!currentPassword) throw new HttpError(400, '현재 비밀번호를 입력해 주세요.');
-      checkPassword(password);
-      changes.password = password;
-      changes.currentPassword = currentPassword;
-    }
+    const { changes } = req.validated;
     const user = await User.changeProfile(req.user.id, changes);
     ok(res, user);
   })

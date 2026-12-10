@@ -1,7 +1,7 @@
 // 1. 향수 라우터 /api/perfumes  (7개)
 // GET    /              ★ 목록 (검색·필터·페이지)
 // GET    /featured        대표 향수 3종 (홈 Best Collection)
-// GET    /:id           ★ 상세
+// GET    /:id             상세
 // GET    /:id/similar     비슷한 향수 (유사도 점수 순)
 // POST   /                향수 등록 (관리자)
 // PUT    /:id             향수 수정 (관리자)
@@ -21,7 +21,7 @@ const {
 const router = express.Router();
 
 /**
- * [핵심 API 1] 향수 목록 조회 (다중 조건 필터링 및 페이징)
+ * [핵심 API 3] 향수 목록 조회 (다중 조건 필터링 및 페이징)
  * - Method / Path: GET /api/perfumes
  */
 router.get(
@@ -35,7 +35,7 @@ router.get(
 );
 
 /**
- * [핵심 API 2] 홈 화면 대표 향수 3종 조회 (Featured Showcase)
+ * [기능 API] 홈 화면 대표 향수 3종 조회 (Featured Showcase)
  * - Method / Path: GET /api/perfumes/featured
  */
 router.get(
@@ -47,7 +47,7 @@ router.get(
 );
 
 /**
- * [핵심 API 3] 향수 단건 상세 조회
+ * [기능 API] 향수 단건 상세 조회
  * - Method / Path: GET /api/perfumes/:id
  */
 router.get(
@@ -59,7 +59,7 @@ router.get(
 );
 
 /**
- * [핵심 API 4] 비슷한 향수 추천 알고리즘 (Similarity Recommendation)
+ * [기능 API] 비슷한 향수 추천 알고리즘 (Similarity Recommendation)
  * - Method / Path: GET /api/perfumes/:id/similar?limit=3
  */
 router.get(
